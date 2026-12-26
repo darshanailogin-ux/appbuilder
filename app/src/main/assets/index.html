@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<meta name="gd-version" content="2.31.0">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Growth Desk</title>
 <style>
@@ -488,6 +489,86 @@ body.mi #view .card,body.mi #view .book,body.mi #view .thc{rotate:var(--tv,0deg)
 .idea{display:flex;gap:8px;align-items:flex-start;padding:8px 0;border-top:1px solid var(--line)}
 .idea.done .it{text-decoration:line-through;opacity:.55}
 .idea .it{flex:1;white-space:pre-wrap;word-break:break-word}
+
+#wel{position:fixed;inset:0;z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:opacity .7s;opacity:0;animation:welin .8s forwards;overflow:hidden;cursor:pointer;font-family:inherit}
+#wel.out{opacity:0!important}
+@keyframes welin{to{opacity:1}}
+#wel .wgr{font-size:1.05rem;letter-spacing:.04em;opacity:0;animation:wfade 1.2s .3s forwards;z-index:2}
+#wel svg{width:min(76vw,330px);height:auto;max-height:52vh;z-index:2;overflow:visible}
+#wel .wlines{position:relative;height:74px;width:min(86vw,520px);z-index:2;margin-top:4px}
+#wel .wl{position:absolute;left:0;right:0;top:0;text-align:center;font-size:1.22rem;line-height:1.35;font-weight:600;opacity:0}
+#wel .wskip{position:absolute;bottom:22px;z-index:3;border:1px solid currentColor;background:transparent;color:inherit;border-radius:99px;padding:8px 18px;opacity:0;animation:wfade 1s 1.2s forwards;font:inherit;font-size:.9rem;cursor:pointer}
+@keyframes wfade{to{opacity:.9}}
+@keyframes wline{0%{opacity:0;transform:translateY(8px)}18%{opacity:1;transform:none}82%{opacity:1}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes wlast{0%{opacity:0;transform:translateY(8px)}25%{opacity:1;transform:none}100%{opacity:1}}
+@keyframes wcan{0%{transform:translate(-150px,-20px) rotate(0);opacity:0}16%{transform:none;opacity:1}30%{transform:rotate(26deg)}70%{transform:rotate(26deg);opacity:1}86%{transform:rotate(0);opacity:1}100%{transform:translate(-150px,-20px);opacity:0}}
+@keyframes wdrop{0%{transform:translateY(0);opacity:0}15%{opacity:.95}100%{transform:translateY(150px);opacity:0}}
+@keyframes wgrow{to{stroke-dashoffset:0}}
+@keyframes wpop{0%{transform:scale(0)}70%{transform:scale(1.18)}100%{transform:scale(1)}}
+@keyframes wsoil{to{fill:#47301f}}
+@keyframes wsun{0%{transform:scale(.2);opacity:0}100%{transform:scale(1);opacity:.95}}
+@keyframes wtw{0%,100%{opacity:.15;transform:scale(.6)}50%{opacity:1;transform:scale(1.2)}}
+@keyframes wpet{from{transform:rotate(calc(var(--a)*.08)) scale(.08);opacity:0}to{transform:rotate(var(--a)) scale(1);opacity:1}}
+@keyframes wrip{0%{transform:scale(.15);opacity:.7}100%{transform:scale(1.5);opacity:0}}
+@keyframes wfl{0%{transform:translateY(0) translateX(0);opacity:0}15%{opacity:.8}100%{transform:translateY(-70vh) translateX(var(--dx));opacity:0}}
+@keyframes wbr{0%,100%{transform:scale(.62);opacity:.55}50%{transform:scale(1);opacity:1}}
+@keyframes wbt{0%,45%{opacity:0}5%,40%{opacity:1}}
+#wel .wp{position:absolute;bottom:-12px;border-radius:50%;pointer-events:none;animation:wfl linear infinite}
+#wel .wring{width:min(58vw,240px);aspect-ratio:1;border-radius:50%;animation:wbr 6s ease-in-out infinite;z-index:2}
+#wel .wbt{position:absolute;left:0;right:0;text-align:center;top:50%;transform:translateY(-50%);font-size:1.1rem;opacity:0}
+
+/* ---- Android app layout (only when running inside the app; never synced) ---- */
+#bnav,#msheet{display:none}
+body.app{-webkit-tap-highlight-color:transparent;overscroll-behavior-y:contain}
+body.app nav.tabs{display:none!important}
+body.app main,body.app.nav-l main,body.app.nav-r main{margin:0!important;max-width:100%!important;padding:12px 12px calc(88px + env(safe-area-inset-bottom))!important}
+body.app .in{padding:0 12px}
+body.app .hdr{padding:calc(8px + env(safe-area-inset-top)) 0 8px}
+body.app .brand{font-size:1.15rem;font-weight:700}
+body.app .hdr .ic{width:42px;height:42px;padding:0;font-size:1.25rem;display:inline-flex;align-items:center;justify-content:center;border-radius:12px;position:relative}
+body.app #ideab{position:absolute;top:2px;right:2px;margin:0}
+body.app .c3,body.app .c4,body.app .c5,body.app .c6,body.app .c7,body.app .c8{grid-column:span 12!important}
+body.app .btn,body.app .fchip{min-height:42px}
+body.app input,body.app select,body.app textarea{font-size:16px}
+body.app input[type=text],body.app input[type=number],body.app input[type=password],body.app input[type=date],body.app input[type=time],body.app select{min-height:44px}
+body.app .card{border-radius:16px}
+body.app .pghd h2{font-size:1.25rem}
+body.app #toast{bottom:calc(92px + env(safe-area-inset-bottom))}
+body.app #pvbar{bottom:calc(86px + env(safe-area-inset-bottom))}
+body.app .btn,body.app .ic,body.app .card{-webkit-user-select:none;user-select:none}
+body.app #bnav{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;background:var(--sf);border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:4px;box-shadow:0 -4px 18px rgba(0,0,0,.10)}
+#bnav button{flex:1;position:relative;display:flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;color:var(--mute);font:inherit;font-size:.7rem;padding:7px 2px;border-radius:14px}
+#bnav button .bi{font-size:1.4rem;line-height:1;transition:transform .2s}
+#bnav button.on{color:var(--acc);background:var(--acc2);font-weight:700}
+#bnav button.on .bi{transform:translateY(-2px) scale(1.12)}
+#bnav .bd{position:absolute;top:3px;left:calc(50% + 8px);background:var(--acc);color:var(--onacc,#fff);border-radius:9px;font-size:.62rem;padding:0 5px;line-height:15px;font-weight:700}
+body.app #msheet.open{display:block;position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.42);animation:wfade .2s both}
+#msheet .sh{position:absolute;left:0;right:0;bottom:0;background:var(--sf);color:var(--ink);border-radius:22px 22px 0 0;padding:10px 14px calc(18px + env(safe-area-inset-bottom));max-height:82vh;overflow:auto}
+#msheet .gp{width:42px;height:4px;border-radius:2px;background:var(--line);margin:2px auto 12px}
+#msheet .gr{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+#msheet .gr button{display:flex;flex-direction:column;align-items:center;gap:5px;border:1px solid var(--line);background:var(--card,var(--sf));color:var(--ink);font:inherit;font-size:.78rem;padding:12px 4px;border-radius:16px}
+#msheet .gr button .bi{font-size:1.5rem;line-height:1}
+#msheet .gr button.on{border-color:var(--acc);background:var(--acc2)}
+#msheet h4{margin:14px 2px 8px;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
+/* App design layer */
+#bnav .bi svg,#msheet .bi svg{display:block}
+.ti-t{width:46px;height:46px;border-radius:15px;display:flex;align-items:center;justify-content:center}
+body.app.an-pill #bnav{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));border-radius:26px;border:1px solid var(--line);padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.18)}
+body.app.an-pill main{padding-bottom:calc(104px + env(safe-area-inset-bottom))!important}
+body.app.an-pill #toast{bottom:calc(104px + env(safe-area-inset-bottom))}body.app.an-pill #pvbar{bottom:calc(98px + env(safe-area-inset-bottom))}
+body.app.an-pill #bnav button.on{background:var(--acc);color:var(--onacc,#fff);border-radius:18px}
+body.app.an-bar #bnav{border-top:1.5px solid var(--line);box-shadow:none;padding-top:8px}
+body.app.an-bar #bnav button.on{background:none;color:var(--acc)}
+body.app.an-bar #bnav button.on:before{content:"";position:absolute;top:-9px;width:30px;height:3px;border-radius:2px;background:var(--acc)}
+body.app.ad-pal{background:var(--bg)!important;color:var(--ink)}
+body.app.ad-pal .card{background:var(--card);border-color:var(--line)}
+.bento{display:grid;grid-template-columns:1.4fr 1fr;grid-template-rows:auto auto;gap:10px;margin-bottom:12px}
+.bcard{border-radius:22px;padding:14px;background:var(--sf);border:1px solid var(--line);position:relative;overflow:hidden}
+.bhero{grid-row:span 2;background:linear-gradient(150deg,var(--acc),color-mix(in srgb,var(--acc) 70%,#000));color:var(--onacc,#fff);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:0}
+.bsm small{display:block;color:var(--mute);font-size:.74rem}.bsm b{font-size:1.25rem}.bsm span{position:absolute;right:10px;bottom:6px;font-size:1.6rem}
+.adg{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}.adsw{display:flex;flex-direction:column;align-items:center;gap:5px;border:2px solid var(--line);background:var(--card,var(--sf));color:var(--ink);font:inherit;font-size:.68rem;padding:7px 2px;border-radius:14px}.adsw.on{border-color:var(--acc)}
+.adpv{width:100%;height:34px;border-radius:9px;display:flex;align-items:flex-end;gap:3px;padding:4px;border:1px solid var(--line)}.adpv i{flex:1;height:60%;border-radius:4px}.adpv i:last-child{height:90%}
+.adi{display:grid;grid-template-columns:1fr 1fr;gap:8px}.adic{display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card,var(--sf));color:var(--ink);font:inherit;font-size:.8rem;padding:10px 4px;border-radius:14px}.adic.on{border-color:var(--acc)}.adrow{display:flex;gap:6px;align-items:center;color:var(--ink);min-height:30px}.adrow .ti-t{width:30px;height:30px;border-radius:10px}.adrow svg{width:20px;height:20px}.adrow .ti-t svg{width:17px;height:17px}
 </style>
 </head>
 <body>
@@ -535,7 +616,7 @@ body.mi #view .card,body.mi #view .book,body.mi #view .thc{rotate:var(--tv,0deg)
 
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-database-compat.js"></script>
-<script>
+<script type="text/plain" id="gdmain">
 (()=>{
 'use strict';
 /* ---------- helpers ---------- */
@@ -561,7 +642,8 @@ function toast(m,ms=2600){const t=$('#toast');t.textContent=m;t.style.display='b
 const clone=o=>JSON.parse(JSON.stringify(o));
 
 /* ---------- state ---------- */
-const APP_VERSION='2.26.0';
+var IS_APP=/GrowthDeskApp/.test(navigator.userAgent)||/[?&]app=1/.test(location.search)||(function(){try{return localStorage.getItem('gd_app_mode')==='1'}catch(e){return false}})();
+const APP_VERSION='2.31.0';
 const LS='gd_state_v1',CFG='gd_cfg_v1';
 /* =====================================================================
    SETUP KEYS. Optional: paste your values between the quotes below, save
@@ -618,7 +700,7 @@ function normalize(s){
   s.logs=s.logs||{};s.books=s.books||{};s.updatedAt=s.updatedAt||0;s.calOpts=Object.assign({tasks:true,market:false},s.calOpts);s.look=lookOf(s.look);s.events.forEach(e=>{if(!e.cat)e.cat=e.imp?'Market':'Personal';e.rec=e.rec||'none'});s.posts.forEach(p=>{p.insights=Array.isArray(p.insights)?p.insights:Object.values(p.insights||{})});
   Object.values(s.books).forEach(b=>{['highlights','stickies','insights','bookmarks','drawings'].forEach(k=>{b[k]=Array.isArray(b[k])?b[k]:Object.values(b[k]||{})});b.notes=b.notes||''});
   s.videos.forEach(v=>{v.analysis=v.analysis||null});
-  ['journal','jrules'].forEach(k=>{s[k]=Array.isArray(s[k])?s[k]:Object.values(s[k]||{})});s.jcheck=s.jcheck||{};s.ideas=Array.isArray(s.ideas)?s.ideas:Object.values(s.ideas||{});s.afav=s.afav||{};
+  ['journal','jrules'].forEach(k=>{s[k]=Array.isArray(s[k])?s[k]:Object.values(s[k]||{})});s.jcheck=s.jcheck||{};s.welcome=Object.assign({on:true,scene:'plant',secs:8,freq:'always',who:'Darshan',lines:'I am grateful for this day.\nEvery small step grows something beautiful.\nCalm mind. Clear trades. Grateful heart.'},s.welcome||{});s.ideas=Array.isArray(s.ideas)?s.ideas:Object.values(s.ideas||{});s.afav=s.afav||{};
   s.rem=Object.assign({on:true,t1:'08:00',t2:'20:00',rt:'08:30',habits:true,tasks:true,events:true,rules:true,own:true},s.rem||{});s.jaap=Object.assign({target:108,mantra:'राम',sound:true,vib:true},s.jaap||{});s.jaap.log=s.jaap.log||{};
   s.journal.forEach(e=>{['imgs','files','links','rel','tags'].forEach(k=>{e[k]=Array.isArray(e[k])?e[k]:Object.values(e[k]||{})});e.mistake=e.mistake||{};e.trade=e.trade||{}});
   s.cats=Array.isArray(s.cats)&&s.cats.length?s.cats:Object.entries(CAT_DEF).map(([id,name])=>({id,name}));syncCats(s.cats);
@@ -628,7 +710,7 @@ let state=normalize(jget(LS,null));
 const LOOKLS='gd_look_v1',CLOUDLOOK='gd_cloudlook_v1';
 {try{const L=JSON.parse(localStorage.getItem(LOOKLS)||'null');if(L)state.look=L}catch(e){}}
 let tab=(location.hash||'#home').slice(1);
-if(!['home','habits','tasks','cal','books','journal','blogs','news','affirm','yt','goals','jaap','master'].includes(tab))tab='home';
+if(!['home','habits','tasks','cal','books','journal','blogs','news','affirm','goals','jaap','master'].includes(tab))tab='home';
 
 /* ---------- save + firebase ---------- */
 const fb={ref:null,storage:null,status:'local',timer:null};
@@ -949,9 +1031,10 @@ function applyLook(l){
   ['glc','gla','glb','glbd','glsh','b1','b2','b3','sheet','onacc'].forEach(k=>r.removeProperty('--'+k));
   Object.entries(T.vars).forEach(([k,v])=>r.setProperty('--'+k,v));
   {const bs=document.body.style;for(let i=bs.length-1;i>=0;i--){const n=bs[i];if(n&&n.indexOf('--')===0)bs.removeProperty(n)}}
-  document.body.className=(cfg.lite?'lite ':'')+(T.anim?'anim ':'')+(T.glass?'glass ':'')+(T.gl?'gl ':'')+(T.gl&&l.anim!==false?'gla ':'')+(T.hanim?'hanim ':'')+'th-'+T.id+' en-'+l.entry+' hv-'+l.hover+(l.nav==='left'?' nav-l':l.nav==='rail'?' nav-r':'')+(l.dens==='compact'?' dn-c':l.dens==='roomy'?' dn-r':'');
+  document.body.className=(IS_APP?'app ':'')+(cfg.lite?'lite ':'')+(T.anim?'anim ':'')+(T.glass?'glass ':'')+(T.gl?'gl ':'')+(T.gl&&l.anim!==false?'gla ':'')+(T.hanim?'hanim ':'')+'th-'+T.id+' en-'+l.entry+' hv-'+l.hover+(l.nav==='left'?' nav-l':l.nav==='rail'?' nav-r':'')+(l.dens==='compact'?' dn-c':l.dens==='roomy'?' dn-r':'');
   applyNav(l.nav);
   tabLookApply();
+  appDesignApply();
   FX.col=T.vars.acc;FX.dark=T.dark;loadFont(l.font);if(T.id==='lilac')loadFont('playfair');fxSet(cfg.lite?'off':l.fx);
   const nm=(l.name||'Growth Desk').trim()||'Growth Desk';
   const b=$('#brand');if(b)b.textContent=nm;document.title=nm;
@@ -965,7 +1048,16 @@ function pvHTML(){
   const T=themeVars(draft),st=Object.entries(T.vars).map(([k,v])=>`--${k}:${v}`).join(';');
   return `<div class="pvbox ${T.anim?'anim':''} ${T.glass?'glass':''} ${T.gl?'gl':''} ${T.gl&&draft.anim!==false?'gla':''} ${T.hanim?'hanim':''} en-${draft.entry} hv-${draft.hover}" style="${st}"><div class="pvtop"><b>${esc(draft.name||'Growth Desk')}</b><span class="pvt on">Home</span><span class="pvt">Habits</span><span class="pvt">Tasks</span><span class="pvt">Books</span></div><div class="pvg"><div class="pvc"><div class="pvh">Consistency</div><div class="pvbig">82%</div><div class="pvbar"><i style="width:82%"></i></div></div><div class="pvc"><div class="pvh">Today</div><div class="pvrow"><i class="pvck on"></i>Pre-market plan</div><div class="pvrow"><i class="pvck"></i>Trade journal</div></div><div class="pvc"><div class="pvh">Gold</div><div class="pvbig" style="color:var(--good)">▲ 0.8%</div></div></div><div class="pvbtn"><span>Button</span></div></div>`;
 }
-function pvDraw(){const e=$('#pv');if(e)e.innerHTML=pvHTML()}
+var mPrev={on:false};
+function mPrevBar(on){let b=document.getElementById('pvbar');if(!on){b&&b.remove();return}
+  if(!b){b=document.createElement('div');b.id='pvbar';document.body.appendChild(b)}
+  b.innerHTML='<span class="small">Previewing on the whole workspace</span><button class="btn s p" data-act="mfullok">Apply</button><button class="btn s" data-act="mdiscard">Discard</button>'}
+function mPreviewSync(){
+  const dirty=tab==='master'&&draft&&JSON.stringify(draft)!==JSON.stringify(lookOf(clone(state.look)));
+  if(dirty){applyLook(draft);mPrevBar(true);mPrev.on=true}
+  else{mPrevBar(false);if(mPrev.on){mPrev.on=false;applyLook(state.look)}}
+}
+function pvDraw(){mPreviewSync()}
 function vMaster(){
   if(!draft)draft=lookOf(clone(state.look));
   if(!mBgTab)mBgTab=draft.bg.type;
@@ -978,7 +1070,7 @@ function vMaster(){
   if(mBgTab==='image')bgc=`<label class="btn" style="margin:0">Choose a photo<input type="file" accept="image/*" data-chg="mimg" hidden></label>${bgImg()?'<button class="btn s d" data-act="mimgdel" style="margin-left:8px">Remove photo</button>':''}<div class="small mute" style="margin-top:6px">Photos stay on this device only. Other devices keep the theme background.</div>`;
   const fcWarn=draft.fcolor&&((T.dark&&lum(draft.fcolor)<.3)||(!T.dark&&lum(draft.fcolor)>.6))?'<div class="small" style="color:var(--warn);margin-top:6px">This text colour will be hard to read on this theme.</div>':'';
   const sel=(id,cur,opts)=>`<select data-chg="${id}">${opts.map(([v,n])=>`<option value="${v}" ${cur===v?'selected':''}>${n}</option>`).join('')}</select>`;
-  return `<div class="pghd"><h2>Master</h2><span class="sp"></span><button class="btn" data-act="mcancel">Reset changes</button><button class="btn" data-act="mfull">Preview on whole app</button><button class="btn p" data-act="mapply">Apply</button></div>
+  return `<div class="pghd"><h2>Master</h2><span class="sp"></span><button class="btn" data-act="mcancel">Reset changes</button><button class="btn p" data-act="mapply">Apply</button></div>
   <div class="grid">
    <div class="c5"><div class="card"><h3>Dashboard</h3><label class="fl" style="margin-top:0">Dashboard name</label><input type="text" id="m_name" data-in="mname" maxlength="40" value="${esc(draft.name)}">
     <label class="fl">Accent colour</label><div class="row"><input type="color" data-in="macc" value="${/^#/.test(draft.accent||T.vars.acc)?(draft.accent||T.vars.acc):'#0f766e'}" style="width:56px;height:36px;padding:2px"><button class="btn s" data-act="maccreset">Use theme accent</button></div></div>
@@ -999,13 +1091,14 @@ function vMaster(){
      <label class="row"><input type="checkbox" data-chg="manim" ${draft.anim!==false?'checked':''} style="width:auto"> Animate backgrounds and header</label>
      <label class="fl">Animation speed · <span id="spl">${draft.speed}×</span></label><input type="range" min="0.5" max="2" step="0.25" value="${draft.speed}" data-in="mspd">
      <div class="two"><div><label class="fl">Page entrance</label>${sel('mentry',draft.entry,[['none','None'],['rise','Rise up'],['fade','Fade in'],['pop','Pop'],['slide','Slide in']])}</div><div><label class="fl">Card hover</label>${sel('mhover',draft.hover,[['none','None'],['lift','Lift'],['glow','Glow'],['spot','Spotlight'],['tilt','Tilt 3D']])}</div></div>
-     <label class="fl">Floating particles (shown after Apply or full preview)</label>${sel('mfx',draft.fx,[['off','Off'],['bubbles','Bubbles'],['stars','Stars'],['ticks','Market ticks'],['fireflies','Fireflies'],['sparkles','Sparkles'],['candles','Candlesticks'],['coins','Gold and silver coins']])}
+     <label class="fl">Floating particles</label>${sel('mfx',draft.fx,[['off','Off'],['bubbles','Bubbles'],['stars','Stars'],['ticks','Market ticks'],['fireflies','Fireflies'],['sparkles','Sparkles'],['candles','Candlesticks'],['coins','Gold and silver coins']])}
      ${mixHtml()}
      <label class="row" style="margin-top:10px"><input type="checkbox" data-chg="mcount" ${draft.countup!==false?'checked':''} style="width:auto"> Count-up numbers on each page</label>
      <label class="fl" style="margin-top:12px">Flash cards: change the book insight every <b id="fsv">${fsec().flip}</b> seconds</label><input type="range" min="3" max="120" step="1" value="${fsec().flip}" data-in="mflip">
      <label class="fl">Pop-up flash card: stays on screen for <b id="fsw">${fsec().show}</b> seconds</label><input type="range" min="5" max="120" step="1" value="${fsec().show}" data-in="mshow">
      <div class="small mute">These two apply straight away, no Apply needed. Hovering over a card still pauses it.</div></div></div>
-   <div class="c7"><div class="card" style="position:sticky;top:110px"><h3>Live preview</h3><div id="pv">${pvHTML()}</div><div class="small mute" style="margin-top:8px">Nothing changes in your dashboard until you tap Apply.</div></div></div>
+   <div class="c7">${welCard()}</div>
+   ${appDesignCard()}
    ${autoCard()}${tabsCard()}
    ${catsCard()}
    ${listsCard()}
@@ -1153,7 +1246,7 @@ function jpSettings(){
   $$('#modal [data-jt]').forEach(x=>x.onclick=()=>{$('#jp_t').value=x.dataset.jt;$$('#modal [data-jt]').forEach(y=>y.classList.toggle('p',y===x))});
   $$('#modal [data-jm]').forEach(x=>x.onclick=()=>{$('#jp_m').value=x.dataset.jm;$$('#modal [data-jm]').forEach(y=>y.classList.toggle('p',y===x))});
 }
-const TABS=[['home','Home'],['habits','Habits'],['tasks','Tasks'],['journal','Journal'],['jaap','Jaap'],['cal','Calendar'],['goals','Goals'],['affirm','Affirmations'],['books','Books'],['blogs','Blogs'],['news','News'],['yt','YouTube'],['master','Master']];
+const TABS=[['home','Home'],['habits','Habits'],['tasks','Tasks'],['journal','Journal'],['jaap','Jaap'],['cal','Calendar'],['goals','Goals'],['affirm','Affirmations'],['books','Books'],['blogs','Blogs'],['news','News'],['master','Master']];
 const MORE=[];
 const T={};
 function clearTimers(){Object.values(T).forEach(clearInterval);Object.keys(T).forEach(k=>delete T[k])}
@@ -1166,12 +1259,13 @@ function renderTabs(){
 }
 function go(k){tab=k;location.hash=k;render();window.scrollTo(0,0)}
 function render(){try{if(jpEnsureHabit())save()}catch(e){}
-  clearTimers();renderTabs();miPill();ideaBadge();
-  const V={home:vHome,habits:vHabits,tasks:vTasks,cal:vCal,books:vBooks,journal:vJournal,jaap:vJaap,blogs:vBlogsTab,master:vMaster,news:vNews,affirm:vAffirm,yt:vYT,goals:vGoals};
+  clearTimers();renderTabs();renderBnav();miPill();ideaBadge();
+  const V={home:()=>appBento()+vHome(),habits:vHabits,tasks:vTasks,cal:vCal,books:vBooks,journal:vJournal,jaap:vJaap,blogs:vBlogsTab,master:vMaster,news:vNews,affirm:vAffirm,yt:vYT,goals:vGoals};
   {const id=tabLookId();if(render.tl!==id){render.tl=id;applyLook(state.look)}else document.body.dataset.cur=tab}
   syncCats(state.cats);syncLists();const vw=$('#view'),isNew=tab!==render.last;render.last=tab;vw.classList.toggle('enter',isNew);vw.innerHTML=V[tab]();
   if(isNew)$$('#view .card,#view .qbox,#view .pghd,#view .book,#view .thc,#view .empty').forEach((e,i)=>e.style.setProperty('--i',Math.min(i,14)));
   miAfter(isNew);
+  mPreviewSync();
   const A={home:aHome,news:aNews,books:aBooks,journal:aJournal,jaap:aJaap,blogs:aBlogs,yt:aYT,cal:aCal,master:aMaster}[tab];A&&A();
   if(isNew&&!cfg.lite&&lookOf(state.look).countup!==false)countUp();
 }
@@ -1570,20 +1664,74 @@ function drawNews(){
 /* economic calendar: typical weekly schedule in US Eastern time, converted to IST */
 function etDate(y,m,d,hh,mm){let t=Date.UTC(y,m,d,hh,mm);const want=t;for(let i=0;i<2;i++){const p=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hourCycle:'h23',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric'}).formatToParts(new Date(t));const g=k=>+p.find(x=>x.type===k).value;t+=want-Date.UTC(g('year'),g('month')-1,g('day'),g('hour'),g('minute'))}return new Date(t)}
 const WEEKLY=[[2,16,30,'API crude inventory (unofficial)','crude'],[3,10,30,'EIA weekly petroleum status','crude'],[4,10,30,'EIA natural gas storage','gas'],[5,13,0,'Baker Hughes rig count','crude'],[5,15,30,'CFTC Commitments of Traders','all']];
-const FOMC=['2026-12-09'];
+const FOMC=[];
+/* Market holidays and key dates. Sources: Fed 2027 FOMC calendar, BLS 2027 schedule, OPEC press release 29 Nov 2026, UK gov bank holidays, MCX circular 2026, tentative MCX 2027 list (confirm when MCX publishes its circular). */
+const HOL=[
+ ['2026-12-25','US market holiday','Christmas Day','NYMEX and COMEX closed'],
+ ['2026-12-25','UK bank holiday','Christmas Day','London closed: LBMA gold and silver prices not set'],
+ ['2026-12-25','MCX holiday','Christmas','Morning and evening sessions closed'],
+ ['2026-12-28','UK bank holiday','Boxing Day (substitute)','London closed: LBMA gold and silver prices not set'],
+ ['2027-01-01','US market holiday','New Year\u2019s Day','NYMEX and COMEX closed'],
+ ['2027-01-01','UK bank holiday','New Year\u2019s Day','London closed: LBMA gold and silver prices not set'],
+ ['2027-01-01','MCX holiday','New Year\u2019s Day','Morning open, evening session likely closed',1],
+ ['2027-01-18','US market holiday','Martin Luther King Jr. Day','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-01-26','MCX holiday','Republic Day','Morning and evening sessions closed',1],
+ ['2027-02-15','US market holiday','Presidents\u2019 Day','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-03-10','MCX holiday','Id ul Fitr','Morning closed, evening likely open from 5 PM',1],
+ ['2027-03-22','MCX holiday','Holi','Morning closed, evening likely open from 5 PM (date may shift to 23 Mar)',1],
+ ['2027-03-26','US market holiday','Good Friday','NYMEX and COMEX closed'],
+ ['2027-03-26','UK bank holiday','Good Friday','London closed: LBMA gold and silver prices not set'],
+ ['2027-03-26','MCX holiday','Good Friday','Morning and evening sessions closed',1],
+ ['2027-03-29','UK bank holiday','Easter Monday','London closed: LBMA gold and silver prices not set'],
+ ['2027-04-14','MCX holiday','Ambedkar Jayanti','Morning closed, evening likely open from 5 PM',1],
+ ['2027-04-15','MCX holiday','Ram Navami','Morning closed, evening likely open from 5 PM',1],
+ ['2027-04-19','MCX holiday','Mahavir Jayanti','Morning closed, evening likely open from 5 PM',1],
+ ['2027-05-03','UK bank holiday','Early May bank holiday','London closed: LBMA gold and silver prices not set'],
+ ['2027-05-17','MCX holiday','Bakri Id','Morning closed, evening likely open from 5 PM',1],
+ ['2027-05-31','US market holiday','Memorial Day','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-05-31','UK bank holiday','Spring bank holiday','London closed: LBMA gold and silver prices not set'],
+ ['2027-06-16','MCX holiday','Muharram','Morning closed, evening likely open from 5 PM',1],
+ ['2027-06-18','US market holiday','Juneteenth (observed)','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-07-05','US market holiday','Independence Day (observed)','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-08-30','UK bank holiday','Summer bank holiday','London closed: LBMA gold and silver prices not set'],
+ ['2027-09-06','US market holiday','Labor Day','NYMEX and COMEX: shortened hours, thin liquidity'],
+ ['2027-10-29','MCX holiday','Diwali Laxmi Pujan','Morning closed, evening likely closed, Muhurat session expected',1],
+ ['2027-11-25','US market holiday','Thanksgiving Day','NYMEX and COMEX close early, thin liquidity'],
+ ['2027-12-24','US market holiday','Christmas Day (observed)','NYMEX and COMEX closed'],
+ ['2027-12-27','UK bank holiday','Christmas Day (substitute)','London closed: LBMA gold and silver prices not set'],
+ ['2027-12-28','UK bank holiday','Boxing Day (substitute)','London closed: LBMA gold and silver prices not set']
+];
+/* [date, ET hour (null = all day), ET minute, title, market, importance] */
+const MEV=(()=>{
+  const o=[];
+  ['2027-01-27','2027-03-17','2027-04-28','2027-06-09','2027-07-28','2027-09-15','2027-11-17'].forEach(d=>o.push([d,14,0,'FOMC rate decision and press conference','gold','high']));
+  o.push(['2027-10-27',14,0,'FOMC strategy meeting (no rate decision)','gold','med']);
+  ['2026-12-30','2027-02-17','2027-04-07','2027-05-19','2027-06-30','2027-08-18','2027-10-06','2027-12-08'].forEach(d=>o.push([d,14,0,'FOMC minutes','gold','med']));
+  ['2027-01-08','2027-02-05','2027-03-05','2027-04-02','2027-05-07','2027-06-04','2027-07-02','2027-08-06','2027-09-03','2027-10-08','2027-11-05','2027-12-03'].forEach(d=>o.push([d,8,30,'US Non-Farm Payrolls','gold','high']));
+  ['2027-01-13','2027-02-11','2027-03-10','2027-04-13','2027-05-12','2027-06-10','2027-07-14','2027-08-11','2027-09-14','2027-11-10','2027-12-10'].forEach(d=>o.push([d,8,30,'US CPI inflation','gold','high']));
+  o.push(['2027-10-14',8,30,'US CPI inflation (confirm date)','gold','high']);
+  o.push(['2027-06-06',null,0,'OPEC+ ministerial meeting: 2027 output decision expected','crude','high']);
+  return o;
+})();
+function mktDay(k,out,y,m,dd){
+  HOL.forEach(h=>{if(h[0]===k)out.push({t:new Date(y,m,dd).getTime(),n:h[1]+' · '+h[2]+(h[4]?' (tentative)':''),c:'all',imp:'high',src:'holiday',allday:true,note:h[3]})});
+  MEV.forEach(e=>{if(e[0]===k)out.push({t:e[1]===null?new Date(y,m,dd).getTime():etDate(y,m,dd,e[1],e[2]).getTime(),n:e[3],c:e[4],imp:e[5],src:'official',allday:e[1]===null})});
+}
 function calEvents(days){
   const out=[],now=Date.now(),end=now+days*864e5,b=new Date();
   for(let i=-1;i<=days+1;i++){
     const d=new Date(Date.UTC(b.getFullYear(),b.getMonth(),b.getDate()+i)),y=d.getUTCFullYear(),m=d.getUTCMonth(),dd=d.getUTCDate(),dw=d.getUTCDay();
     WEEKLY.forEach(([w,h,mi,n,c])=>{if(w===dw)out.push({t:etDate(y,m,dd,h,mi).getTime(),n,c,imp:'med',src:'typical'})});
-    if(dw===5&&dd<=7)out.push({t:etDate(y,m,dd,8,30).getTime(),n:'US Non-Farm Payrolls (usually first Friday)',c:'gold',imp:'high',src:'typical'});
+    {const kk=y+'-'+pad(m+1)+'-'+pad(dd);if(dw===5&&dd<=7&&(kk<'2026-12-01'||kk>'2027-12-31'))out.push({t:etDate(y,m,dd,8,30).getTime(),n:'US Non-Farm Payrolls (usually first Friday)',c:'gold',imp:'high',src:'typical'})}
     const k=y+'-'+pad(m+1)+'-'+pad(dd);if(FOMC.includes(k))out.push({t:etDate(y,m,dd,14,0).getTime(),n:'FOMC rate decision',c:'gold',imp:'high',src:'typical'});
+    mktDay(k,out,y,m,dd);
   }
-  return out.filter(e=>e.t>=now-2*3600e3&&e.t<=end).sort((a,b)=>a.t-b.t);
+  const sod=new Date(b.getFullYear(),b.getMonth(),b.getDate()).getTime();
+  return out.filter(e=>(e.allday?e.t>=sod:e.t>=now-2*3600e3)&&e.t<=end+(e.allday?864e5:0)).sort((a,b)=>a.t-b.t);
 }
 function evList(l){
   if(!l.length)return '<div class="empty">No events in range</div>';
-  return l.map(e=>{const hrs=(e.t-Date.now())/3600e3;return `<div class="row" style="padding:5px 0;border-top:1px solid var(--line)"><div style="min-width:118px" class="small"><b>${fmtIST(e.t,{weekday:'short',day:'numeric',month:'short'})}</b><br>${fmtIST(e.t,{hour:'2-digit',minute:'2-digit',hour12:true})}</div><div style="flex:1">${esc(e.n)}${e.src==='mine'?` <button class="ic" data-act="evdel" data-id="${e.id}">✕</button>`:''}</div><span class="chip ${e.imp==='high'?'b':''}">${e.imp}</span><span class="chip">${hrs<0?'now':hrs<24?'in '+Math.max(1,Math.round(hrs))+'h':'in '+Math.round(hrs/24)+'d'}</span></div>`}).join('');
+  return l.map(e=>{const hrs=(e.t-Date.now())/3600e3;return `<div class="row" style="padding:5px 0;border-top:1px solid var(--line)"><div style="min-width:118px" class="small"><b>${fmtIST(e.t,{weekday:'short',day:'numeric',month:'short'})}</b><br>${e.allday?'All day':fmtIST(e.t,{hour:'2-digit',minute:'2-digit',hour12:true})}</div><div style="flex:1">${esc(e.n)}${e.note?`<div class="small mute">${esc(e.note)}</div>`:''}${e.src==='mine'?` <button class="ic" data-act="evdel" data-id="${e.id}">✕</button>`:''}</div><span class="chip ${e.imp==='high'?'b':''}">${e.imp}</span><span class="chip">${hrs<0?'now':hrs<24?'in '+Math.max(1,Math.round(hrs))+'h':'in '+Math.round(hrs/24)+'d'}</span></div>`}).join('');
 }
 /* ---------- live ticker (via relay) ---------- */
 const QSYM=[['CL=F','WTI','$'],['BZ=F','Brent','$'],['NG=F','Nat Gas','$'],['GC=F','Gold','$'],['SI=F','Silver','$'],['HG=F','Copper','$'],['USDINR=X','USD/INR','₹'],['DX-Y.NYB','DXY','']];
@@ -1637,7 +1785,7 @@ function occ(fromK,toK){
     state.events.forEach(e=>{const j=evJ(e,k);if(j<0)return;const sp=evSpan(e);out.push({k,time:j===0?(sp===0&&e.endTime&&e.time?e.time+'–'+e.endTime:(e.time||'')):(j===sp&&e.endTime?'until '+e.endTime:''),title:e.title,cat:e.cat||'Personal',ev:e,span:sp?{i:j+1,n:sp+1}:null})});
     if(state.calOpts.tasks)state.tasks.filter(t=>!t.done&&t.due&&(((t.start&&t.start<t.due?t.start:t.due)<=k&&k<=t.due)||(k===fromK&&fromK===today()&&t.due<k))).forEach(t=>{const od=t.due<k,ms=!od&&t.start&&t.start<t.due;out.push({k,time:od||k!==t.due?'':(t.time||''),title:t.title,cat:'Task',task:t,od,span:ms?{i:daysBetween(t.start,k)+1,n:daysBetween(t.start,t.due)+1}:null})});
   }
-  if(state.calOpts.market)calEvents(45).forEach(m=>{const d=new Date(m.t),k=dkey(d);if(k>=fromK&&k<=toK)out.push({k,time:pad(d.getHours())+':'+pad(d.getMinutes()),title:m.n,cat:'Market',auto:true})});
+  if(state.calOpts.market)calEvents(130).forEach(m=>{const d=new Date(m.t),k=dkey(d);if(k>=fromK&&k<=toK)out.push({k,time:m.allday?'':pad(d.getHours())+':'+pad(d.getMinutes()),title:m.n,cat:'Market',auto:true})});
   return out.sort((a,b)=>(a.k+(a.time||'00:00')).localeCompare(b.k+(b.time||'00:00')));
 }
 function dayLabel(k){const t=today();if(k===t)return 'Today';if(k===dkey(addDays(new Date(),1)))return 'Tomorrow';return keyToDate(k).toLocaleDateString('en-IN',{weekday:'short'})+', '+fmtK(k)}
@@ -1666,7 +1814,8 @@ function vCal(){
   <div class="grid"><div class="card c7"><div class="row" style="margin-bottom:8px"><button class="btn s" data-act="calprev">‹</button><b style="flex:1;text-align:center">${calMonth.toLocaleDateString('en-IN',{month:'long',year:'numeric'})}</b><button class="btn s" data-act="caltoday">Today</button><button class="btn s" data-act="calnext">›</button></div>
    <div class="cal">${['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(x=>`<div class="dh">${x}</div>`).join('')}${cells}</div></div>
    <div class="c5"><div class="card"><h3>${dayLabel(calSel)} <span class="sp"></span><button class="btn s" data-act="evaddmodal" data-k="${calSel}">＋ Add</button></h3>${agenda(sel,'No events this day')}</div>
-   <div class="card" style="margin-top:12px"><h3>Next 14 days</h3>${agenda(n14,'Nothing in the next 14 days. Add an event.')}</div></div></div>`;
+   <div class="card" style="margin-top:12px"><h3>Next 14 days</h3>${agenda(n14,'Nothing in the next 14 days. Add an event.')}</div>
+   <div class="card" style="margin-top:12px"><h3>Market holidays and key events</h3>${evList(calEvents(120).filter(e=>e.allday||e.imp==='high'))}<div class="small mute" style="margin-top:8px">Covers US (NYMEX/COMEX), UK (London gold and silver) and MCX holidays, plus FOMC, US jobs and inflation, and OPEC+ dates for crude, gold, silver and natural gas. Times are in IST. MCX 2027 dates are tentative until MCX publishes its circular.</div></div></div></div>`;
 }
 function aCal(){}
 function calModal(id,dk){
@@ -2750,7 +2899,7 @@ function openModal({title,body,buttons}){
 function closeModal(){$('#modal').classList.add('hidden')}
 function settings(){
   openModal({title:'Settings',body:`
-  <div class="row wrap" style="margin-bottom:10px"><button class="btn s p" data-act="setup">🔑 Setup codes and keys</button></div>
+  <div class="row wrap" style="margin-bottom:10px"><button class="btn s p" data-act="setup">🔑 Setup codes and keys</button><button class="btn s" data-act="synccheck">🔄 Sync check</button><button class="btn s" data-act="appcheck">⟳ Check for updates</button><button class="btn s" data-act="apppub">⬆ Publish a version to my other devices</button></div>
   <b>Relay (live prices, YouTube, blogs)</b>
   <label class="fl">Relay URL (your Cloudflare Worker address)</label><input type="text" id="s_px" value="${esc(cfg.proxy)}" placeholder="https://growth-relay.yourname.workers.dev">
   <label class="fl">Relay key (optional, only if you set a TOKEN secret on the Worker)</label><input type="password" id="s_pk" value="${esc(cfg.proxyKey)}">
@@ -2784,7 +2933,7 @@ function settings(){
   <div class="small mute" style="margin:4px 0">A copy of your data is saved automatically every day (last 14 days in the cloud, last 3 on this device).</div>
   <div class="row wrap"><button class="btn s" id="bk_now" type="button">Back up now</button><button class="btn s" id="bk_list" type="button">Show backups / restore</button></div>
   <hr style="border:0;border-top:1px solid var(--line);margin:14px 0"><b>Data</b>
-  <div class="small mute" style="margin-bottom:6px">Version ${APP_VERSION}${hosted?' · hosted, updates arrive automatically':' · opened from a file'}</div><div class="row wrap" style="margin-top:6px"><button class="btn s" id="s_notif">Enable reminders</button><button class="btn s" id="s_exp">Export backup</button><label class="btn s" style="margin:0">Import<input type="file" id="s_imp" accept=".json" hidden></label><button class="btn s d" id="s_clr">Clear sample data</button></div>`,
+  <div class="small mute" style="margin-bottom:6px">Version ${APP_VERSION}${typeof AndroidBridge!=='undefined'?' · Android app, updates arrive through sync':hosted?' · hosted, updates arrive automatically':' · opened from a file, updates arrive through sync'}</div><div class="row wrap" style="margin-top:6px"><button class="btn s" id="s_notif">Enable reminders</button><button class="btn s" id="s_exp">Export backup</button><label class="btn s" style="margin:0">Import<input type="file" id="s_imp" accept=".json" hidden></label><button class="btn s d" id="s_clr">Clear sample data</button></div>`,
   buttons:[{label:'Save',cls:'p',fn:()=>{
     state.rem=Object.assign(state.rem||{},{on:$('#rm_on').checked,t1:$('#rm_t1').value||'08:00',t2:$('#rm_t2').value||'20:00',rt:$('#rm_rt').value||'08:30',habits:$('#rm_habits').checked,tasks:$('#rm_tasks').checked,events:$('#rm_events').checked,rules:$('#rm_rules').checked,own:$('#rm_own').checked});save();try{push()}catch(e){}
     cfg.code=$('#s_code').value.trim();cfg.autoOcr=$('#s_aocr').checked;cfg.autoCmp=$('#s_acmp').checked;cfg.lite=$('#s_lite').checked;cfg.mi=$('#s_mi').checked;cfg.sbUrl=normSbUrl($('#s_sbu').value);cfg.sbKey=$('#s_sbk').value.replace(/[\s"']/g,'');cfg.apiKey=$('#s_key').value.trim();cfg.proxy=$('#s_px').value.trim();cfg.proxyKey=$('#s_pk').value.trim();cfg.ytKey=$('#s_yk').value.trim();cfg.autoAI=$('#s_ai').checked;cfg.model=$('#s_model').value.trim()||'claude-sonnet-5-5';
@@ -2821,8 +2970,11 @@ document.addEventListener('click',e=>{
     case 'settings':settings();break;
     case 'cmdk':cmOpen();break;
     case 'ideas':ideasOpen();break;
+    case 'synccheck':syncCheck();break;
     case 'tabup':case 'tabdown':{const i=Number(a.dataset.i),cur=tabListFrom(draft.tabOrder&&draft.tabOrder.length?draft.tabOrder:TABS.map(x=>x[0])).map(x=>x[0]),j=act==='tabup'?i-1:i+1;if(j<0||j>=cur.length)break;const tmp=cur[i];cur[i]=cur[j];cur[j]=tmp;draft.tabOrder=cur;render();break}
     case 'tabreset':draft.tabOrder=[];render();break;
+    case 'appcheck':appCheckNow();break;
+    case 'apppub':appPick();break;
     case 'tqadd':taskModal(null,Number(a.dataset.q)||1);break;
     case 'ideaadd':ideaAdd();break;
     case 'ideadone':{const it=state.ideas.find(x=>x.id===id);if(it){it.done=!it.done;it.doneAt=it.done?Date.now():0;save();ideasDraw()}break}
@@ -2852,7 +3004,12 @@ document.addEventListener('click',e=>{
     case 'maccreset':draft.accent='';render();break;
     case 'mfont':draft.font=id;loadFont(id);render();break;
     case 'mfcol':draft.fcolor=a.dataset.c;render();break;
-    case 'mreplay':pvDraw();break;
+    case 'mreplay':render.last=null;render();break;
+    case 'mdiscard':draft=null;mBgTab=null;render();break;
+    case 'welplay':welcomeStart(true);break;
+    case 'adp':appd.pal=id;appdSave();applyLook(state.look);render();break;
+    case 'adi':appd.ic=id;appdSave();appDesignApply();render();break;
+    case 'adn':appd.nv=id;appdSave();appDesignApply();render();break;
     case 'catadd':{const v=$('#newcat').value.trim();if(!v)break;state.cats.push({id:'c'+uid(),name:v});save();render();break}
     case 'catup':case 'catdown':{const i=state.cats.findIndex(c=>c.id===id),j=i+(a.dataset.act==='catup'?-1:1);if(i<0||j<0||j>=state.cats.length)break;const t=state.cats[i];state.cats[i]=state.cats[j];state.cats[j]=t;save();render();break}
     case 'catdel':{const i=state.cats.findIndex(c=>c.id===id);if(i<0||state.cats.length<2)break;const use=[].concat(state.goals.filter(g=>g.cat===id),state.affirmations.filter(x=>x.cat===id)),dest=state.cats.find(c=>c.id!==id);
@@ -3015,6 +3172,7 @@ document.addEventListener('change',e=>{
   if(c.dataset.chg==='mhero'){draft.hero=c.checked;return}
   if(c.dataset.chg==='mtabs'){draft.tabLooks=c.checked;return}
   if(c.dataset.chg==='mconf'){draft.confetti=c.checked;return}
+  if(c.dataset.chg==='adbento'){appd.bento=c.checked;appdSave();render();return}
   if(c.dataset.chg==='jpsound'){state.jaap.sound=c.checked;save();return}
   if(c.dataset.chg==='jpvib'){state.jaap.vib=c.checked;save();return}
   if(c.dataset.chg==='ics'){const f=c.files[0];if(f)f.text().then(t=>{const n=importICS(t);save();render();toast(n?`Imported ${n} event${n>1?'s':''}`:'No new events found')});c.value=''}
@@ -3252,6 +3410,7 @@ window.addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrol
   const sl=$('#rsl');let slT=0;sl.addEventListener('input',()=>{const v=+sl.value;const c=$('#rchip');if(c){c.textContent=v+' / '+(state.books[R.id]||{}).pages;c.classList.add('show')}cancelAnimationFrame(slT);slT=requestAnimationFrame(()=>rGo(v))});
   window.addEventListener('popstate',()=>{if(readerOpen())rClose()});
   window.gdBack=()=>{
+    if(IS_APP){const ms=document.getElementById('msheet');if(ms&&ms.classList.contains('open')){appSheet(false);return true}}
     if(readerOpen()){if(history.state&&history.state.rd)history.back();else rClose();return true}
     if(!$('#modal').classList.contains('hidden')){closeModal();return true}
     if(tab!=='home'){go('home');return true}
@@ -3259,10 +3418,239 @@ window.addEventListener('scroll',()=>{const h=document.documentElement,m=h.scrol
   };
 })();
 
+/* ---------- welcome animation (editable in Master) ---------- */
+function welCard(){
+  const w=state.welcome,o=(v,n,cur)=>`<option value="${v}" ${cur===v?'selected':''}>${n}</option>`;
+  return `<div class="card" style="position:sticky;top:110px"><h3>Welcome animation <span class="sp"></span><button class="btn s" data-act="welplay">▶ Play</button></h3>
+   <div class="small mute">A calm scene that greets you when the app opens. Changes save straight away; tap Play to see them.</div>
+   <label class="row" style="margin-top:10px"><input type="checkbox" data-chg="welon" ${w.on?'checked':''} style="width:auto"> Play a welcome animation when the app opens</label>
+   <div class="two"><div><label class="fl">Scene</label><select data-chg="welscene">${o('plant','Watering the plant',w.scene)}${o('lotus','Lotus bloom',w.scene)}${o('glow','Breath and glow',w.scene)}</select></div>
+   <div><label class="fl">Show</label><select data-chg="welfreq">${o('always','Every time I open it',w.freq)}${o('daily','Once a day',w.freq)}</select></div></div>
+   <label class="fl">Length · <b id="welsl">${w.secs}</b> seconds</label><input type="range" min="4" max="15" step="1" value="${w.secs}" data-in="welsecs">
+   <label class="fl">Name in the greeting</label><input type="text" maxlength="30" value="${esc(w.who)}" data-in="welwho">
+   <label class="fl">Gratitude lines (one per line, up to 6)</label><textarea rows="5" data-in="wellines">${esc(w.lines)}</textarea>
+   <div class="small mute" style="margin-top:6px">Tap anywhere on the animation to skip it. It respects "reduce motion" on your device.</div></div>`;
+}
+document.addEventListener('input',e=>{const c=e.target.closest&&e.target.closest('[data-in^="wel"]');if(!c)return;const k=c.dataset.in,w=state.welcome;
+  if(k==='welsecs'){w.secs=Number(c.value);const el=$('#welsl');if(el)el.textContent=c.value}
+  if(k==='welwho')w.who=c.value;if(k==='wellines')w.lines=c.value;save()});
+document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('[data-chg^="wel"]');if(!c)return;const k=c.dataset.chg,w=state.welcome;
+  if(k==='welon')w.on=c.checked;if(k==='welscene')w.scene=c.value;if(k==='welfreq')w.freq=c.value;save()});
+function welSvg(scene,k){
+  const T=x=>(x*k).toFixed(2)+'s';
+  if(scene==='lotus'){
+    let pet='';[0,1].forEach(layer=>{const n=layer?7:8,sc=layer?.8:1,off=layer?22:0;for(let i=0;i<n;i++){const a=-70+(140/(n-1))*i+(layer?0:0);pet+=`<g transform="translate(150 262) scale(${sc})"><g class="pt" style="--a:${a}deg;transform-box:fill-box;transform-origin:50% 100%;animation:wpet ${T(2.4)} cubic-bezier(.2,.8,.3,1.1) ${T(1.2+layer*.9+i*.12)} both;opacity:0"><path d="M0 0C-17-22-13-54 0-70C13-54 17-22 0 0Z" fill="${layer?'#ffd1e3':'#f59ac0'}" stroke="#fff" stroke-opacity=".55" stroke-width="1"/></g></g>`}});
+    return `<svg viewBox="0 0 300 340" aria-hidden="true"><ellipse cx="150" cy="268" rx="120" ry="22" fill="#2a4b7a" opacity=".55"/>${[0,1,2].map(i=>`<ellipse cx="150" cy="268" rx="120" ry="20" fill="none" stroke="#fff" stroke-width="1.4" style="transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:wrip ${T(3.4)} ease-out ${T(.4+i*1.1)} infinite"/>`).join('')}
+    <ellipse cx="150" cy="268" rx="56" ry="9" fill="#58a97a" opacity=".9"/>${pet}<circle cx="150" cy="232" r="9" fill="#fcd34d" style="opacity:0;animation:wfade ${T(1.2)} ${T(4.2)} forwards"/>
+    ${[0,1,2,3,4,5].map(i=>`<circle cx="${95+i*22}" cy="${150+((i*37)%60)}" r="2.4" fill="#fff" style="transform-box:fill-box;transform-origin:50% 50%;animation:wtw ${T(2.2)} ease-in-out ${T(4+i*.35)} infinite;opacity:0"/>`).join('')}</svg>`;
+  }
+  // watering the plant
+  const t0=0.6,tc=6.2,pourStart=t0+tc*.30,pourEnd=t0+tc*.70,dur=.7,cnt=Math.max(2,Math.ceil((pourEnd-pourStart)*k/dur));
+  const drops=Array.from({length:7},(_,i)=>`<ellipse cx="${134+((i*5)%9)}" cy="118" rx="2.2" ry="3.4" fill="#7cc4f2" style="opacity:0;animation:wdrop ${dur}s linear ${((pourStart*k)+i*.1).toFixed(2)}s ${cnt}"/>`).join('');
+  return `<svg viewBox="0 0 300 360" aria-hidden="true">
+   <circle cx="236" cy="70" r="30" fill="#ffe29a" style="transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:wsun ${T(2.4)} ease-out ${T(.2)} forwards"/>
+   <circle cx="236" cy="70" r="46" fill="#ffe29a" opacity=".22" style="transform-box:fill-box;transform-origin:50% 50%;animation:wsun ${T(3)} ease-out ${T(.2)} both"/>
+   <path d="M150 282C150 244 146 208 150 170" fill="none" stroke="#4f9d69" stroke-width="5" stroke-linecap="round" pathLength="1" style="stroke-dasharray:1;stroke-dashoffset:1;animation:wgrow ${T(2.4)} ease-out ${T(3)} forwards"/>
+   ${[['M150 250C120 240 108 255 112 268C130 270 145 262 150 250Z','100% 0%',3.7],['M150 232C180 222 195 236 190 250C172 252 156 244 150 232Z','0% 0%',4.2],['M148 212C123 204 112 214 115 226C130 228 144 222 148 212Z','100% 0%',4.7],['M150 196C176 188 188 198 185 210C170 212 156 206 150 196Z','0% 0%',5.1]].map(([d,o,t])=>`<path d="${d}" fill="#6cbf84" style="transform-box:fill-box;transform-origin:${o};transform:scale(0);animation:wpop ${T(.9)} cubic-bezier(.3,1.4,.5,1) ${T(t)} forwards"/>`).join('')}
+   <g style="transform-box:fill-box;transform-origin:50% 50%;transform:scale(0);animation:wpop ${T(1.6)} cubic-bezier(.3,1.4,.5,1) ${T(5.4)} forwards">${Array.from({length:8},(_,i)=>`<ellipse cx="150" cy="150" rx="7" ry="16" fill="#f9a8c4" transform="rotate(${i*45} 150 168)"/>`).join('')}<circle cx="150" cy="168" r="7" fill="#fcd34d"/></g>
+   ${[[110,150],[190,140],[120,100],[182,96],[150,70]].map(([x,y],i)=>`<circle cx="${x}" cy="${y}" r="2.6" fill="#fff6bf" style="transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:wtw ${T(2)} ease-in-out ${T(6.2+i*.3)} infinite"/>`).join('')}
+   <path d="M104 278h92l-10 56H114z" fill="#c8734a"/><rect x="98" y="270" width="104" height="16" rx="5" fill="#b8623c"/><ellipse cx="150" cy="272" rx="46" ry="6" fill="#8a5a3c" style="animation:wsoil ${T(2.2)} ease ${T(2.6)} forwards"/>
+   ${drops}
+   <g class="wcan" style="transform-box:fill-box;transform-origin:50% 50%;opacity:0;animation:wcan ${T(tc)} ease-in-out ${T(t0)} forwards"><g transform="translate(38 100)"><rect x="0" y="6" width="58" height="42" rx="9" fill="#6aa7d8"/><path d="M54 14L98 -6 102 0 58 28Z" fill="#5792c4"/><path d="M-2 16C-24 12-24 42-2 40" fill="none" stroke="#5792c4" stroke-width="6" stroke-linecap="round"/><rect x="6" y="12" width="40" height="5" rx="2.5" fill="#fff" opacity=".35"/></g></g>
+  </svg>`;
+}
+function welcomeStart(force){
+  const w=state.welcome;if(!w||(!force&&!w.on))return;
+  if(!force){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return}catch(e){}
+    if(w.freq==='daily'){try{const d=today();if(localStorage.getItem('gd_wel_day')===d)return;localStorage.setItem('gd_wel_day',d)}catch(e){}}}
+  const old=document.getElementById('wel');if(old)old.remove();
+  const secs=Math.max(4,Math.min(15,+w.secs||8)),k=secs/8,hr=new Date().getHours();
+  const gr=(hr<12?'Good morning':hr<17?'Good afternoon':'Good evening')+(w.who?', '+w.who:'');
+  const lines=String(w.lines||'').split('\n').map(x=>x.trim()).filter(Boolean).slice(0,6);
+  const th={plant:['linear-gradient(180deg,#bfe3f2 0%,#fde8d0 62%,#f6cdb8 100%)','#2f5d50','#ffffff'],lotus:['linear-gradient(180deg,#1d2b53 0%,#6f4f95 58%,#f1a99b 100%)','#fff4f8','#ffe9a8'],glow:['radial-gradient(circle at 50% 45%,#14393a 0%,#0b1f26 70%)','#e9fff7','#9ff3d8']}[w.scene]||[];
+  const el=document.createElement('div');el.id='wel';el.style.background=th[0];el.style.color=th[1];
+  const lw=Math.max(1.5,(secs-2*k-0.5)/Math.max(lines.length,1)),ls=lines.map((t,i)=>{const last=i===lines.length-1;return `<div class="wl" style="animation:${last?'wlast':'wline'} ${last?(lw*1.3).toFixed(2):lw.toFixed(2)}s ease ${(2*k+i*lw).toFixed(2)}s forwards">${esc(t)}</div>`}).join('');
+  let art;
+  if(w.scene==='glow')art=`<div class="wring" style="background:radial-gradient(circle,${th[2]}55 0%,${th[2]}22 55%,transparent 70%);box-shadow:0 0 60px ${th[2]}66"></div><div class="wbt" style="animation:wbt 6s ease-in-out infinite">Breathe in…</div><div class="wbt" style="animation:wbt 6s ease-in-out 3s infinite">Breathe out…</div>`;
+  else art=welSvg(w.scene,k);
+  const ps=Array.from({length:16},()=>{const sz=3+Math.random()*5;return `<i class="wp" style="left:${(Math.random()*100).toFixed(1)}%;width:${sz}px;height:${sz}px;background:${th[2]};box-shadow:0 0 ${sz*2}px ${th[2]};--dx:${(Math.random()*80-40).toFixed(0)}px;animation-duration:${(6+Math.random()*7).toFixed(1)}s;animation-delay:${(Math.random()*5).toFixed(1)}s"></i>`}).join('');
+  el.innerHTML=`${ps}<div class="wgr">${esc(gr)}</div>${art}<div class="wlines">${ls}</div><button class="wskip" type="button">Enter workspace ›</button>`;
+  document.body.appendChild(el);
+  let done=false;const close=()=>{if(done)return;done=true;el.classList.add('out');setTimeout(()=>el.remove(),750)};
+  el.addEventListener('click',close);setTimeout(close,secs*1000+300);
+}
+
+/* ---------- sync check: shows exactly why a device is not syncing ---------- */
+function adoptRemote(v){
+  try{localStorage.setItem('gd_bk_before_restore',JSON.stringify(state))}catch(e){}
+  try{localStorage.setItem(CLOUDLOOK,JSON.stringify(v.look||null))}catch(e){}
+  state=normalize(v);{let L=null;try{L=JSON.parse(localStorage.getItem(LOOKLS)||'null')}catch(e){}if(L)state.look=L}
+  try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}
+  setStatus('synced');applyLook(state.look);render();
+}
+async function syncCheck(){
+  const rows=[],add=(ok,t)=>rows.push(`<div class="row" style="padding:6px 0;border-top:1px solid var(--line);align-items:flex-start"><span>${ok===true?'✅':ok===false?'❌':'ℹ️'}</span><span style="flex:1">${t}</span></div>`);
+  const dt=t=>t?ideaDT(t):'never';
+  openModal({title:'🔄 Sync check',body:'<div class="mute">Checking this device…</div>',buttons:[{label:'Close',fn:()=>true}]});
+  const code=cfg.code||'';
+  add(!!window.firebase,window.firebase?'Firebase library loaded':'Firebase library did not load. This device is offline or blocks Google scripts (gstatic.com). Open the app once with internet.');
+  add(!!code,code?('Sync code: '+code.slice(0,7)+'…'+code.slice(-4)+' (must be the same on every device)'):'No sync code on this device. Use the newest app file (v2.22 or later) or add the code in Setup.');
+  add(!!cfg.firebase,cfg.firebase?('Firebase project: '+(fixFb(cfg.firebase).projectId||'unknown')+' (must be the same on every device)'):'No Firebase config on this device. Use the newest app file or add it in Setup.');
+  add(navigator.onLine,navigator.onLine?'Device is online':'Device is offline');
+  add(null,'App version on this device: '+APP_VERSION+'. Every device must run the same latest file.');
+  let remote=null,rok=false,ctl='';
+  if(fb.ref){
+    try{const snap=await Promise.race([fb.ref.once('value'),new Promise((_,j)=>setTimeout(()=>j(new Error('No answer from Firebase in 10 seconds')),10000))]);remote=snap.val();rok=true}
+    catch(e){add(false,'Cannot read the cloud: '+esc(e.message)+'. If it says permission denied, the Firebase database rules block this device.')}
+    if(rok){
+      const ls=dataScore(state),rs=remote?dataScore(remote):0;
+      add(true,'Connected to the cloud database');
+      add(null,'This device: '+ls+' data items, last change '+dt(state.updatedAt));
+      add(null,'Cloud: '+(remote?rs+' data items, last change '+dt(remote.updatedAt):'empty'));
+      let verdict;
+      if(!remote)verdict=ls>0?'The cloud is empty. Use "Push this device to cloud".':'Both are empty.';
+      else if((remote.updatedAt||0)>(state.updatedAt||0))verdict='The cloud is newer than this device. Use "Pull cloud to this device".';
+      else if((remote.updatedAt||0)<(state.updatedAt||0))verdict=rs>=6&&ls<rs*0.5?'This device has much less data than the cloud, so sync is paused to protect the cloud. Use "Pull cloud to this device" if the cloud is the right copy.':'This device is newer than the cloud. It will upload on the next change, or use "Push this device to cloud".';
+      else verdict='This device and the cloud are identical. Sync is working.';
+      add(verdict.startsWith('This device and')?true:null,'<b>'+verdict+'</b>');
+      ctl=`<div class="row wrap" style="margin-top:12px"><button class="btn" id="sc_pull" ${remote?'':'disabled'}>⬇ Pull cloud to this device</button><button class="btn" id="sc_push">⬆ Push this device to cloud</button></div><div class="small mute" style="margin-top:6px">Pull keeps a safety copy of this device first. Push keeps a safety copy of the cloud first (under backups).</div>`;
+    }
+  }else add(false,'Sync is not running on this device (needs the Firebase library, sync code and config above).');
+  $('#mb').innerHTML=rows.join('')+ctl;
+  const pu=$('#sc_pull'),ps=$('#sc_push');
+  if(pu)pu.onclick=()=>{if(!remote||!confirm('Replace this device\'s data with the cloud copy?'))return;adoptRemote(remote);closeModal();toast('Pulled the cloud copy to this device')};
+  if(ps)ps.onclick=async()=>{if(!confirm('Replace the CLOUD copy with this device\'s data?\nA safety copy of the cloud is kept first.'))return;
+    try{if(remote)await fb.ref.parent.child('backups/before_push_'+Date.now()).set(remote);const o=clone(state);o.updatedAt=Date.now();state.updatedAt=o.updatedAt;await fb.ref.set(o);fb.remoteScore=dataScore(o);try{localStorage.setItem(LS,JSON.stringify(state))}catch(e){}setStatus('synced');closeModal();toast('Pushed this device to the cloud')}catch(e){toast('Push failed: '+e.message,6000)}};
+}
+
+/* ---------- Android app shell: bottom navigation, More sheet, file saving ---------- */
+const APP_MAIN=['home','habits','tasks','jaap'];
+function appInit(){
+  if(!IS_APP)return;
+  try{if(!localStorage.getItem('gd_app_init')){localStorage.setItem('gd_app_init','1');state.look=lookOf({});localStorage.setItem(LOOKLS,JSON.stringify(state.look))}}catch(e){}
+  appHdr();
+  const sy=document.getElementById('sync');if(sy)sy.style.margin='0 4px';
+  const n=document.createElement('nav');n.id='bnav';document.body.appendChild(n);
+  const m=document.createElement('div');m.id='msheet';document.body.appendChild(m);
+  n.addEventListener('click',e=>{if(e.target.closest('[data-app=more]'))appSheet(true)});
+  m.addEventListener('click',e=>{if(e.target===m||e.target.closest('button'))appSheet(false)});
+}
+function appSheet(open){
+  const m=document.getElementById('msheet');if(!m)return;
+  if(!open){m.classList.remove('open');return}
+  const names=new Map(TABS),rest=TABS.filter(x=>!APP_MAIN.includes(x[0]));
+  m.innerHTML=`<div class="sh"><div class="gp"></div><div class="gr">${rest.map(([k,n])=>`<button data-tab="${k}" class="${tab===k?'on':''}"><span class="bi">${appIcon(k,'grid')}</span><span>${n}</span></button>`).join('')}</div>
+  <h4>Tools</h4><div class="gr"><button data-act="ideas"><span class="bi">${appIcon('ideas','grid')}</span><span>Ideas</span></button><button data-act="synccheck"><span class="bi">${appIcon('synccheck','grid')}</span><span>Sync check</span></button><button data-act="settings"><span class="bi">${appIcon('settings','grid')}</span><span>Settings</span></button><button data-act="welplay"><span class="bi">${appIcon('welplay','grid')}</span><span>Welcome</span></button></div></div>`;
+  m.classList.add('open');
+}
+function renderBnav(){
+  if(!IS_APP)return;const n=document.getElementById('bnav');if(!n)return;
+  const names=new Map(TABS),hb=state.habits.filter(h=>sched(h,today())&&!hDone(h,today())).length,od=state.tasks.filter(t=>!t.done&&t.due&&t.due<today()).length,bd={habits:hb,tasks:od},inMain=APP_MAIN.includes(tab);
+  n.innerHTML=APP_MAIN.map(k=>`<button data-tab="${k}" class="${tab===k?'on':''}"><span class="bi">${appIcon(k,'nav')}</span><span>${names.get(k)||k}</span>${bd[k]?`<span class="bd">${bd[k]}</span>`:''}</button>`).join('')+`<button data-app="more" class="${inMain?'':'on'}"><span class="bi">${appIcon(inMain?'more':tab,'nav')}</span><span>${inMain?'More':(names.get(tab)||'More')}</span></button>`;
+}
+function appDl(a){
+  const name=a.getAttribute('download')||'file';
+  fetch(a.href).then(r=>r.blob()).then(bl=>{const fr=new FileReader();fr.onload=()=>{try{window.GDApp.save(name,bl.type||'application/octet-stream',String(fr.result).split(',')[1]||'');toast('Saved to Downloads: '+name,3500)}catch(e){toast('Could not save the file')}};fr.readAsDataURL(bl)}).catch(()=>toast('Could not save the file'));
+}
+if(IS_APP){
+  const oc=HTMLAnchorElement.prototype.click;
+  HTMLAnchorElement.prototype.click=function(){if(window.GDApp&&this.hasAttribute('download')){appDl(this);return}return oc.apply(this,arguments)};
+  document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[download]');if(a&&window.GDApp){e.preventDefault();e.stopPropagation();appDl(a)}},true);
+}
+
+/* ---------- App design (device-only): palettes, icon styles, nav bar, bento home ---------- */
+var APPDLS='gd_appdesign_v1';
+var appd=(function(){var d={pal:'default',ic:'outline',nv:'pill',bento:true};try{var s=JSON.parse(localStorage.getItem(APPDLS)||'{}');for(var k in s)d[k]=s[k]}catch(e){}return d})();
+function appdSave(){try{localStorage.setItem(APPDLS,JSON.stringify(appd))}catch(e){}}
+var ADP=[
+ {id:'fresh',name:'Fresh',dark:false,bg:'#f4f7f5',card:'#ffffff',line:'#e3ebe8',ink:'#14201d',mute:'#6b7c77',acc:'#0f766e',acc2:'#d9f2ec',on:'#ffffff'},
+ {id:'midnight',name:'Midnight',dark:true,bg:'#0b1220',card:'#141d33',line:'#1f2b47',ink:'#eef3ff',mute:'#8d9bbd',acc:'#5eead4',acc2:'rgba(94,234,212,.14)',on:'#06231f'},
+ {id:'paper',name:'Paper',dark:false,bg:'#f6f1e7',card:'#fffaf0',line:'#e6dcc7',ink:'#2b2a26',mute:'#8a7f6d',acc:'#c2410c',acc2:'#f7e4cc',on:'#fff7ee'},
+ {id:'forest',name:'Forest',dark:false,bg:'#f1f5ef',card:'#ffffff',line:'#d5e2d3',ink:'#1c2a21',mute:'#6f8576',acc:'#2f7d4f',acc2:'#e3efdc',on:'#ffffff'},
+ {id:'ocean',name:'Ocean',dark:false,bg:'#eef5fa',card:'#ffffff',line:'#d3e2ee',ink:'#0f2233',mute:'#6a8296',acc:'#0284c7',acc2:'#dcecf8',on:'#ffffff'},
+ {id:'sunset',name:'Sunset',dark:false,bg:'#fff4ec',card:'#ffffff',line:'#f1d9c9',ink:'#2e1a12',mute:'#9a7b6a',acc:'#ea580c',acc2:'#ffe3d1',on:'#ffffff'},
+ {id:'lavender',name:'Lavender',dark:false,bg:'#f5f1fc',card:'#ffffff',line:'#ddd4f0',ink:'#221a38',mute:'#7d7399',acc:'#7c3aed',acc2:'#e9e0fb',on:'#ffffff'},
+ {id:'graphite',name:'Graphite',dark:false,bg:'#f1f2f3',card:'#ffffff',line:'#dcdee1',ink:'#17191c',mute:'#767b82',acc:'#111827',acc2:'#e6e8ea',on:'#ffffff'},
+ {id:'rose',name:'Rose',dark:false,bg:'#fff1f4',card:'#ffffff',line:'#f2d6de',ink:'#2d1820',mute:'#9b7381',acc:'#e11d48',acc2:'#ffdfe7',on:'#ffffff'}
+];
+var ICO={
+ Home:'<path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/>',
+ Habits:'<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>',
+ Tasks:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 11h6M9 15h4"/>',
+ Jaap:'<path d="M12 18c-3-2-4-5 0-11 4 6 3 9 0 11z"/><path d="M12 20c-4 0-7-2-9-5 3 0 5 1 7 2"/><path d="M12 20c4 0 7-2 9-5-3 0-5 1-7 2"/>',
+ More:'<rect x="4" y="4" width="6" height="6" rx="1.5"/><rect x="14" y="4" width="6" height="6" rx="1.5"/><rect x="4" y="14" width="6" height="6" rx="1.5"/><rect x="14" y="14" width="6" height="6" rx="1.5"/>',
+ Journal:'<path d="M5 4h11a3 3 0 013 3v13H8a3 3 0 01-3-3z"/><path d="M5 17a3 3 0 013-3h11"/>',
+ Books:'<path d="M4 5h4v15H4zM10 5h4v15h-4z"/><path d="M16 6l4-1 2 14-4 1z"/>',
+ News:'<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 9h6M7 13h10M7 16h7"/>',
+ Calendar:'<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+ Ideas:'<path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 00-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0012 3z"/>',
+ Goals:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/>',
+ Affirm:'<path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><path d="M19 3v4M17 5h4"/>',
+ Sync:'<path d="M20 12a8 8 0 01-14 5M4 12a8 8 0 0114-5"/><path d="M18 3v4h-4M6 21v-4h4"/>',
+ Settings:'<path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/>',
+ Welcome:'<path d="M12 21v-9"/><path d="M12 12c0-4-3-6-7-6 0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/><path d="M8 21h8"/>',
+ Notes:'<path d="M4 20l1-4L16 5l3 3L8 19z"/><path d="M14 7l3 3"/>',
+ Theme:'<path d="M12 3a9 9 0 100 18c1.2 0 2-.8 2-1.8 0-.5-.2-.9-.5-1.3-.3-.4-.5-.8-.5-1.3 0-1 .8-1.8 1.8-1.8H17a4 4 0 004-4c0-4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/>'
+};
+var ICMAP={home:'Home',habits:'Habits',tasks:'Tasks',cal:'Calendar',books:'Books',journal:'Journal',blogs:'Notes',news:'News',affirm:'Affirm',goals:'Goals',jaap:'Jaap',master:'Theme',more:'More',ideas:'Ideas',synccheck:'Sync',settings:'Settings',welplay:'Welcome'};
+var ICOL={Home:'#0f766e',Habits:'#2563eb',Tasks:'#ea580c',Jaap:'#7c3aed',More:'#e11d48',Journal:'#0891b2',Books:'#65a30d',News:'#d97706',Calendar:'#0f766e',Ideas:'#2563eb',Goals:'#ea580c',Affirm:'#7c3aed',Sync:'#e11d48',Settings:'#0891b2',Welcome:'#65a30d',Notes:'#e11d48',Theme:'#d97706'};
+function appIcon(k,ctx){
+  var nm=ICMAP[k]||k,p=ICO[nm];
+  if(appd.ic==='emoji'||!p)return TABI[k]||{ideas:'📝',synccheck:'🔄',settings:'⚙',welplay:'🌱',more:'☰'}[k]||'•';
+  var c=ICOL[nm]||'#0f766e',a='viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"';
+  if(appd.ic==='tile'&&ctx==='grid')return '<span class="ti-t" style="background:linear-gradient(145deg,'+c+','+c+'cc)"><svg width="24" height="24" '+a+' fill="none" stroke="#fff" stroke-width="2">'+p+'</svg></span>';
+  if(appd.ic==='duo')return '<svg width="26" height="26" '+a+' fill="'+c+'" fill-opacity=".18" stroke="'+c+'" stroke-width="1.8">'+p+'</svg>';
+  return '<svg width="26" height="26" '+a+' fill="none" stroke="currentColor" stroke-width="1.8">'+p+'</svg>';
+}
+function appHdr(){
+  if(!IS_APP)return;
+  var ib=document.querySelector('[data-act=ideas]');if(ib)ib.innerHTML=appIcon('ideas','nav')+'<b id="ideab"></b>';
+  var sb=document.querySelector('[data-act=settings]');if(sb)sb.innerHTML=appIcon('settings','nav');
+}
+function appDesignApply(){
+  if(!IS_APP)return;
+  var b=document.body,cl=b.className.replace(/\ban-\w+\b/g,'').replace(/\bad-pal\b/g,'').replace(/\bad-dark\b/g,'').trim();
+  cl+=' an-'+appd.nv;
+  var p=ADP.find(function(x){return x.id===appd.pal});
+  if(p){
+    var v=Object.assign({},p.dark?DARKV:LIGHTV,{bg:p.bg,bgfill:p.bg,sf:p.card,card:p.card,line:p.line,ink:p.ink,ink2:p.ink,mute:p.mute,acc:p.acc,acc2:p.acc2,onacc:p.on,hbg:p.card,hink:p.ink,hmute:p.mute,hline:p.line,hacc:p.acc,sf2:p.dark?'rgba(255,255,255,.07)':p.acc2});
+    for(var k in v)b.style.setProperty('--'+k,v[k]);
+    cl=cl.replace(/\b(anim|glass|gl|gla|hanim)\b/g,'').replace(/\s+/g,' ')+' ad-pal'+(p.dark?' ad-dark':'');
+    b.style.colorScheme=p.dark?'dark':'light';
+    try{var m=document.querySelector('meta[name=theme-color]');if(m)m.content=p.card}catch(e){}
+  }
+  b.className=cl.replace(/\s+/g,' ').trim();
+  appHdr();
+}
+function appBento(){
+  if(!IS_APP||!appd.bento||tab!=='home')return '';
+  var k=today(),hs=state.habits.filter(function(x){return sched(x,k)}),hd=hs.filter(function(x){return hDone(x,k)}).length,tot=hs.length||1,p=hd/tot;
+  var best=0;state.habits.forEach(function(h){var s=streak(h);if(s>best)best=s});
+  var r=44,C=2*Math.PI*r,jp=0;try{jp=jpToday()}catch(e){}
+  return '<div class="bento"><div class="bcard bhero"><svg width="104" height="104" viewBox="0 0 104 104"><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="10"/><circle cx="52" cy="52" r="'+r+'" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-dasharray="'+(C*p).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 52 52)"/><text x="52" y="54" text-anchor="middle" font-size="24" font-weight="800" fill="#fff">'+hd+'/'+hs.length+'</text><text x="52" y="70" text-anchor="middle" font-size="10" fill="#fff" fill-opacity=".85">habits</text></svg><b>'+(hd>=hs.length&&hs.length?'All done today':'Keep going')+'</b></div>'
+   +'<div class="bcard bsm"><small>Best streak</small><b>'+best+' days</b><span>🔥</span></div><div class="bcard bsm"><small>Jaap today</small><b>'+Number(jp).toLocaleString('en-IN')+'</b><span>🙏</span></div></div>';
+}
+function appDesignCard(){
+  var pals=[{id:'default',name:'Current theme',bg:'#fff',acc:'#0f766e',card:'#f3f4f6'}].concat(ADP),
+   sw=pals.map(function(p){return '<button class="adsw '+(appd.pal===p.id?'on':'')+'" data-act="adp" data-id="'+p.id+'"><span class="adpv" style="background:'+p.bg+'"><i style="background:'+p.card+'"></i><i style="background:'+p.acc+'"></i></span><span>'+p.name+'</span></button>'}).join(''),
+   ics=[['outline','Outline'],['duo','Duotone'],['tile','Tiles'],['emoji','Emoji']],
+   prev=function(st){var o=appd.ic;appd.ic=st;var h=['home','habits','tasks','jaap','more'].map(function(k){return appIcon(k,'grid')}).join('');appd.ic=o;return h},
+   icb=ics.map(function(x){return '<button class="adic '+(appd.ic===x[0]?'on':'')+'" data-act="adi" data-id="'+x[0]+'"><span class="adrow">'+prev(x[0])+'</span><span>'+x[1]+'</span></button>'}).join(''),
+   nvs=[['pill','Floating pill'],['bar','Tab bar'],['dock','Classic dock']],
+   nvb=nvs.map(function(x){return '<button class="fchip '+(appd.nv===x[0]?'on':'')+'" data-act="adn" data-id="'+x[0]+'">'+x[1]+'</button>'}).join('');
+  return '<div class="card c12"><h3>App design <span class="chip">this device only</span></h3><div class="small mute">'+(IS_APP?'Changes apply instantly in this app. They are saved on this phone and never sync, so the website keeps its own look.':'These apply inside the Android app. To preview here, open the page with ?app=1 at the end of the address.')+'</div>'
+   +'<label class="fl">Colour palette</label><div class="adg">'+sw+'</div>'
+   +'<label class="fl">Icon style</label><div class="adi">'+icb+'</div>'
+   +'<label class="fl">Bottom navigation</label><div class="fchips" style="margin-top:0">'+nvb+'</div>'
+   +'<label class="row" style="margin-top:12px"><input type="checkbox" data-chg="adbento" '+(appd.bento?'checked':'')+' style="width:auto"> Summary cards at the top of Home (progress ring, streak, jaap)</label></div>';
+}
+
 /* ---------- boot ---------- */
 idb.open().catch(()=>toast('Browser storage for PDFs is unavailable'));
+appInit();
 applyLook(state.look);
 render();
+welcomeStart();
 remoteCfg().then(ch=>{startSync();loadQuotes();if(ch)render()});
 setTimeout(loadCovers,1500);setTimeout(autoOcrScan,5000);setTimeout(()=>cloudSyncAll(false),8000);
 setTimeout(checkUpdate,3000);setInterval(checkUpdate,3600e3);
@@ -3456,6 +3844,115 @@ function coachTip(){
   return `<div class="small" style="margin-top:8px;padding-top:8px;border-top:1px dashed var(--line)">💡 <b>Trading tip</b> · ${tip}</div>`;
 }
 
+
+/* ---------- v2.28: HTML updates travel through Firebase (appmeta + appcode only, never state) ---------- */
+function verCmp(a,b){const x=String(a).split('.').map(Number),y=String(b).split('.').map(Number);for(let i=0;i<3;i++){const d=(x[i]||0)-(y[i]||0);if(d)return d>0?1:-1}return 0}
+function idbOpen(){return new Promise((res,rej)=>{const r=indexedDB.open('gd_app',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
+async function idbPut(k,v){const d=await idbOpen();return new Promise((res,rej)=>{const t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=()=>res();t.onerror=()=>rej(t.error)})}
+function b64enc(u8){let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)}
+function b64dec(s){return Uint8Array.from(atob(s),c=>c.charCodeAt(0))}
+async function gzEnc(str){const cs=new CompressionStream('gzip'),w=cs.writable.getWriter();w.write(new TextEncoder().encode(str));w.close();return new Uint8Array(await new Response(cs.readable).arrayBuffer())}
+async function gzDec(u8){const ds=new DecompressionStream('gzip'),w=ds.writable.getWriter();w.write(u8);w.close();return new TextDecoder().decode(await new Response(ds.readable).arrayBuffer())}
+async function sha256(str){if(!(window.crypto&&crypto.subtle))return '';const h=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(str));return [...new Uint8Array(h)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const htmlVer=h=>((h.match(/const APP_VERSION='([\d.]+)'/)||[])[1])||'';
+function okHtml(h,v){return !!v&&h.indexOf("const APP_VERSION='"+v+"'")>0&&h.indexOf('name="gd-version"')>0&&/^\s*<!doctype html/i.test(h)&&h.indexOf('id="gdmain"')>0}
+async function appPublish(html){
+  if(!fb.ref||!fb.ready)throw new Error('cloud sync is not ready');
+  const v=htmlVer(html);if(!okHtml(html,v))throw new Error('this is not a Growth Desk file');
+  const root=fb.ref.parent,cur=(await root.child('appmeta/version').once('value')).val();
+  if(cur&&verCmp(cur,v)>=0)throw new Error('your cloud already has version '+cur+' or newer');
+  const u8=await gzEnc(html),h=await sha256(html);
+  await root.child('appcode').set({v,gz:b64enc(u8),h,n:html.length,at:Date.now()});
+  await root.child('appmeta').set({version:v,at:Date.now()});
+  return v;
+}
+async function appPull(cv){
+  const st=localStorage.getItem('gd_app_ver');
+  if(st&&verCmp(st,cv)>=0){appApplyBanner(st);return}
+  const c=(await fb.ref.parent.child('appcode').once('value')).val();
+  if(!c||c.v!==cv||!c.gz)return;
+  const html=await gzDec(b64dec(c.gz));
+  if(!okHtml(html,cv))return;
+  if(c.h){const h=await sha256(html);if(h&&h!==c.h)return}
+  await idbPut('code',{v:cv,html});
+  localStorage.setItem('gd_app_ver',cv);
+  appApplyBanner(cv);
+}
+function appBanner(html,btns){const f=$('#flash');if(!f)return;f.innerHTML=html;f.style.display='block';btns.forEach(([id,fn])=>{const e=$('#'+id);if(e)e.onclick=fn})}
+function appApplyBanner(v){
+  appBanner(`<b>Version ${esc(v)} is ready</b><div class="small mute" style="margin:4px 0 8px">This device has ${APP_VERSION}. Your data is not touched. Apply it now, or it starts on the next launch.</div><button class="btn s p" id="appgo">Apply now</button> <button class="btn s" id="applater">Later</button>`,[['appgo',()=>location.reload()],['applater',()=>{$('#flash').style.display='none'}]]);
+}
+function appOfferPublish(){
+  appBanner(`<b>This device has version ${APP_VERSION}</b><div class="small mute" style="margin:4px 0 8px">Your other devices have an older one. Choose this file to send it to them through Firebase.</div><button class="btn s p" id="apppubgo">Choose file and publish</button> <button class="btn s" id="apppubno">Not now</button>`,[['apppubgo',()=>{localStorage.setItem('gd_pub_seen',APP_VERSION);appPick()}],['apppubno',()=>{localStorage.setItem('gd_pub_seen',APP_VERSION);$('#flash').style.display='none'}]]);
+}
+function appPick(){
+  const i=document.createElement('input');i.type='file';i.accept='.html,text/html';
+  i.onchange=async()=>{const f=i.files&&i.files[0];if(!f)return;try{const v=await appPublish(await f.text());toast('Published version '+v+'. Your other devices will update.',5000);$('#flash').style.display='none'}catch(e){toast('Not published: '+e.message,6500)}};
+  i.click();
+}
+async function appSrc(){
+  if(window.__gdApplied)return null;
+  try{
+    if(typeof AndroidBridge!=='undefined')return await (await fetch('/assets/index.html',{cache:'no-store'})).text();
+    if(hosted)return await (await fetch(location.href.split('#')[0],{cache:'no-store'})).text();
+  }catch(e){}
+  return null;
+}
+let appBusy=false;
+async function appSync(r){
+  if(appBusy)return;appBusy=true;
+  try{
+    const cv=r&&r.version;
+    if(!cv||verCmp(APP_VERSION,cv)>0){
+      if(window.__gdApplied)return;
+      const html=await appSrc();
+      if(html&&okHtml(html,APP_VERSION))await appPublish(html);
+      else if(localStorage.getItem('gd_pub_seen')!==APP_VERSION)appOfferPublish();
+    }else if(verCmp(cv,APP_VERSION)>0){await appPull(cv)}
+  }catch(e){}finally{appBusy=false}
+}
+async function appCheckNow(){
+  if(!fb.ref||!fb.ready){toast('Cloud sync is not connected yet',3500);return}
+  try{
+    const r=(await fb.ref.parent.child('appmeta').once('value')).val()||{};
+    if(r.version&&verCmp(r.version,APP_VERSION)===0){toast('You have the latest version ('+APP_VERSION+')',3500);return}
+    localStorage.removeItem('gd_pub_seen');
+    toast(r.version&&verCmp(r.version,APP_VERSION)>0?'Downloading version '+r.version+'…':'Checking…',3000);
+    await appSync(r);
+  }catch(e){toast('Update check failed: '+e.message,5000)}
+}
+let appWatch=false;
+setInterval(()=>{
+  if(appWatch||!fb.ref||!fb.ready||(state&&state.sample))return;
+  appWatch=true;
+  try{fb.ref.parent.child('appmeta').on('value',s=>appSync(s.val()||{}))}catch(e){appWatch=false}
+},15000);
+try{localStorage.removeItem('gd_boot_try')}catch(e){}
+
+})();
+</script>
+<script>
+(function(){
+var m=document.getElementById('gdmain');
+function run(){var s=document.createElement('script');s.text=m.textContent;document.body.appendChild(s)}
+function cmp(a,b){a=String(a).split('.');b=String(b).split('.');for(var i=0;i<3;i++){var d=(+a[i]||0)-(+b[i]||0);if(d)return d>0?1:-1}return 0}
+try{
+  var me=document.querySelector('meta[name="gd-version"]').content,st=localStorage.getItem('gd_app_ver');
+  if(st&&cmp(st,me)>0&&window.indexedDB){
+    if(localStorage.getItem('gd_boot_try')===st){localStorage.removeItem('gd_app_ver');localStorage.removeItem('gd_boot_try');run();return}
+    var r=indexedDB.open('gd_app',1);
+    r.onupgradeneeded=function(){r.result.createObjectStore('kv')};
+    r.onerror=run;
+    r.onsuccess=function(){try{var g=r.result.transaction('kv').objectStore('kv').get('code');
+      g.onsuccess=function(){var c=g.result;
+        if(c&&c.html&&c.v===st){localStorage.setItem('gd_boot_try',st);window.__gdApplied=st;document.open();document.write(c.html);document.close()}
+        else{localStorage.removeItem('gd_app_ver');run()}};
+      g.onerror=run}catch(e){run()}};
+    return;
+  }
+  if(st&&cmp(st,me)<0&&!window.__gdApplied)localStorage.removeItem('gd_app_ver');
+}catch(e){}
+run();
 })();
 </script>
 </body>
