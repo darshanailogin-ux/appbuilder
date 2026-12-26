@@ -1,0 +1,39 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: android-actions/setup-android@v3
+      - name: Install SDK parts
+        run: yes | sdkmanager "platforms;android-34" "build-tools;34.0.0" || true
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build
+        run: |
+          set -o pipefail
+          S=$(find . -name settings.gradle | head -1)
+          if [ -z "$S" ]; then echo "No settings.gradle found. The project files were not uploaded to the repo." | tee build.log; exit 1; fi
+          cd "$(dirname "$S")"
+          gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee build.log
+      - name: Show the error on the summary page
+        if: failure()
+        run: |
+          echo '### Build failed. Last lines of the log:' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          (grep -h -B2 -A12 -m3 "FAILURE\|error:\|No settings.gradle" $(find . -name build.log | head -1) || tail -n 40 $(find . -name build.log | head -1)) | head -60 >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: growth-desk-apk
+          path: '**/app-debug.apk'
