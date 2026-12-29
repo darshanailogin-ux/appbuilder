@@ -1,0 +1,46 @@
+name: Build APK
+on:
+  push:
+    branches: [main, master]
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Prepare Android SDK
+        run: |
+          SM=$(find "$ANDROID_HOME" /usr/local/lib/android -name sdkmanager -type f 2>/dev/null | head -1)
+          echo "sdkmanager: $SM"
+          if [ -n "$SM" ]; then yes | "$SM" --licenses >/dev/null 2>&1 || true; "$SM" "platforms;android-34" "build-tools;34.0.0" || true; fi
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.9'
+      - name: Build
+        run: |
+          set -o pipefail
+          S=$(find . -name settings.gradle | head -1)
+          if [ -z "$S" ]; then echo "No settings.gradle found. The project files were not uploaded to the repo." | tee build.log; exit 1; fi
+          cd "$(dirname "$S")"
+          for i in 1 2 3; do
+            echo "Attempt $i" | tee -a build.log
+            gradle assembleDebug --no-daemon --stacktrace 2>&1 | tee -a build.log && exit 0
+            sleep 20
+          done
+          exit 1
+      - name: Show the error on the summary page
+        if: failure()
+        run: |
+          echo '### Build failed. Last lines of the log:' >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+          (grep -h -B2 -A12 -m3 "FAILURE\|error:\|No settings.gradle" $(find . -name build.log | head -1) || tail -n 40 $(find . -name build.log | head -1)) | head -60 >> $GITHUB_STEP_SUMMARY
+          echo '```' >> $GITHUB_STEP_SUMMARY
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: growth-desk-apk
+          path: '**/app-debug.apk'
